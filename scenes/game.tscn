@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://clu17e0871smu"]
+
+[ext_resource type="PackedScene" uid="uid://dh61elmmpuiov" path="res://scenes/player.tscn" id="1_uwrxv"]
+
+[node name="Game" type="Node2D" unique_id=942915354]
+
+[node name="CurrentLevel" type="Node2D" parent="." unique_id=1379041960]
+
+[node name="Player" parent="." unique_id=1048983295 instance=ExtResource("1_uwrxv")]
+position = Vector2(46, 23)
+gravity_scale = 0.0
