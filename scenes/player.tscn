@@ -7,6 +7,7 @@
 size = Vector2(90, 22)
 
 [node name="Player" type="CharacterBody2D" unique_id=715654232]
+rotation = -0.6963864
 script = ExtResource("1_g2els")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=313498579]
@@ -15,3 +16,6 @@ texture = ExtResource("1_3vyb7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1565421568]
 shape = SubResource("RectangleShape2D_4miue")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=745243720]
+zoom = Vector2(0.75, 0.75)
