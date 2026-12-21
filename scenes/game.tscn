@@ -1,38 +1,29 @@
 [gd_scene format=3 uid="uid://clu17e0871smu"]
 
+[ext_resource type="PackedScene" uid="uid://blb1apbcbs348" path="res://scenes/Map_Pilot_Level.tscn" id="1_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://dh61elmmpuiov" path="res://scenes/player.tscn" id="1_uwrxv"]
-[ext_resource type="Texture2D" uid="uid://b82f2udadixog" path="res://assets/mapa.png" id="2_yqjtg"]
+[ext_resource type="Script" uid="uid://b7bfvrci355lm" path="res://scenes/FinishLine.cs" id="2_lbhrr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yqjtg"]
+size = Vector2(28, 188)
 
 [node name="Game" type="Node2D" unique_id=942915354]
 
 [node name="CurrentLevel" type="Node2D" parent="." unique_id=1379041960]
+
+[node name="Main_pilot_level" parent="CurrentLevel" unique_id=796081022 instance=ExtResource("1_lnu2h")]
+
+[node name="FinishLine" type="Area2D" parent="CurrentLevel" unique_id=547764320]
+position = Vector2(680, 442)
+script = ExtResource("2_lbhrr")
+
+[node name="TODOTHIS" type="CollisionShape2D" parent="CurrentLevel/FinishLine" unique_id=851418761]
+shape = SubResource("RectangleShape2D_yqjtg")
+one_way_collision = true
 
 [node name="Player" parent="." unique_id=1048983295 instance=ExtResource("1_uwrxv")]
 z_index = 1
 position = Vector2(421.00012, 297)
 rotation = 3.3946655
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1558801829]
-
-[node name="Mapa" type="Sprite2D" parent="StaticBody2D" unique_id=22859940]
-position = Vector2(1331, -394)
-scale = Vector2(2.311632, 2.3116317)
-texture = ExtResource("2_yqjtg")
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1519375076]
-position = Vector2(474.00006, 268.99994)
-scale = Vector2(2.311632, 2.3116317)
-build_mode = 1
-polygon = PackedVector2Array(0.4325714, 3.0517578e-05, 2.5955505, 3.8933868, 25.090485, 10.814903, 52.77655, 25.09053, 118.09836, 40.231354, 147.94742, 55.37216, 219.32556, 81.327866, 281.1866, 90.84494, 320.98532, 85.65381, 365.9752, 63.591476, 375.05966, 29.849075, 411.83023, 2.5955963, 565.40137, -17.303764, 743.1979, -35.040154, 852.6444, -66.18698, 894.17346, -123.2895, 929.64624, -186.88094, 962.95605, -288.5407, 973.3384, -405.34134, 951.7086, -449.03342, 917.10095, -470.66315, 879.0327, -474.1239, 855.24, -466.7698, 834.47534, -450.3312, 800.7329, -436.05557, 762.23206, -423.9429, 670.522, -398.4198, 561.50806, -373.3293, 439.51633, -385.00937, 323.5809, -409.66727, 238.35971, -441.2467, 149.24518, -468.93277, 70.945526, -479.74765, 0.4325714, -466.7698, -37.635773, -452.06158, -53.209183, -426.1059, -32.444626, -343.91284, -2.1629944, -270.37177, 33.309784, -229.70782, 68.78256, -204.61732, 110.74426, -180.39201, 142.75626, -175.20088, 182.98758, -164.38602, 215.86478, -163.52081, 256.9613, -160.92525, 275.56287, -161.79044, 274.26508, -153.13855, 287.67554, -147.5148, 297.6252, -144.48665, 305.8445, -138.86292, 309.30527, -120.26134, 307.1423, -99.929375, 298.923, -83.05818, 288.10812, -74.40628, 243.55084, -67.484764, 221.48853, -67.05217, 185.58316, -68.34995, 164.8186, -67.91736, 141.89108, -75.70407, 84.788574, -89.547104, 63.158813, -87.81672, 38.500916, -58.832867, 20.764526, -32.877174, 9.084473, -12.112625)
-
-[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1536868372]
-build_mode = 1
-polygon = PackedVector2Array(272, 174, 207, 242, 205, 338, 249, 425, 402, 513, 536, 546, 704, 534, 868, 551, 1020, 545, 1121, 569, 1306, 567, 1540, 537, 1629, 429, 1785, 389, 2024, 395, 2217, 383, 2476, 304, 2652, 228, 2773, 101, 2851, -50, 2893, -238, 2902, -469, 2907, -653, 2856, -823, 2791, -943, 2700, -971, 2502, -989, 2298, -989, 2117, -949, 1998, -885, 1824, -822, 1726, -764, 1566, -732, 1461, -751, 1201, -827, 914, -912, 705, -943, 415, -941, 272, -897, 179, -782, 150, -591, 173, -448, 244, -353, 333, -267, 430, -194, 521, -148, 666, -90, 773, -65, 863, -65, 970, -52, 1058, -21, 1011, 42, 912, 37, 774, 8, 601, -22, 469, 21, 365, 92)
-
-[node name="FinishLine" type="Area2D" parent="." unique_id=547764320]
-
-[node name="TODOTHIS" type="CollisionShape2D" parent="FinishLine" unique_id=851418761]
-position = Vector2(683, 360)
-shape = SubResource("RectangleShape2D_yqjtg")
+[connection signal="body_entered" from="CurrentLevel/FinishLine" to="CurrentLevel/FinishLine" method="_on_body_entered"]

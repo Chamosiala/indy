@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bnikkjpgjm8is"]
+
+[ext_resource type="Texture2D" uid="uid://dm6ya50born1w" path="res://assets/tiny-swords-33.png" id="1_2p5vb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y5oxw"]
+size = Vector2(40, 78)
+
+[node name="WoodCar" type="CharacterBody2D" unique_id=832347914]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=837080964]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_2p5vb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1089603638]
+position = Vector2(-1, 3)
+shape = SubResource("RectangleShape2D_y5oxw")
