@@ -2,28 +2,28 @@
 
 [ext_resource type="PackedScene" uid="uid://blb1apbcbs348" path="res://scenes/Map_Pilot_Level.tscn" id="1_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://dh61elmmpuiov" path="res://scenes/player.tscn" id="1_uwrxv"]
-[ext_resource type="Script" uid="uid://b7bfvrci355lm" path="res://scenes/FinishLine.cs" id="2_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://bnikkjpgjm8is" path="res://scenes/WoodEnemy.tscn" id="2_lnu2h"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yqjtg"]
-size = Vector2(28, 188)
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_tvx2h"]
+vertices = PackedVector2Array(2917.039, -654.3281, 3027.8594, -1155.9766, 3003.1328, 651.9375, 2911.9922, -468.67188, 2902.961, -236.70313, 2860.4766, -46.5625, 2865.2813, -826.8594, 2781.2266, 106.859375, 2797.8516, -951.3594, 2657.8281, 236.36719, 862.3672, -55, 967.72656, -42.1875, 1041.8516, -16.078125, 1006.1719, 31.742188, 913.2969, 27.046875, 775.8828, -1.8203125, 771.85156, -55, 600.2578, -32.28125, 662.9922, -80.42969, 516.8828, -138.88281, 464.53906, 11.9296875, 424.70313, -185.47656, 358.85156, 84.09375, 2479.4531, 313.39844, 326.4922, -259.3828, 265.0703, 166.78125, 2701.9375, -980.8594, 236.46875, -346.3672, 197.07813, 237.89844, 2218.789, 392.90625, 163.52344, -443.97656, 1545.2031, 546.4219, 1634.6406, 437.8672, 1786.1328, 399.03125, 2024.1875, 405.0078, 2502.4531, -999, 66.78906, -1151.0078, 2296.9063, -999, 2113.4922, -958.46094, 1993.8516, -894.1328, 1819.7109, -831.0781, 1722.3672, -773.46875, 916.15625, -921.78906, 1565.8906, -742.1797, 1463.3203, -760.7422, 1203.8125, -836.60156, 867.6797, 561.02344, 1019.0078, 555.03906, 1119.8828, 579.0078, 30.203125, 635.0469, 1306.6875, 576.9922, 703.78906, 544.03125, 535.1406, 556.09375, 398.2422, 522.3672, 241.42188, 432.1797, 194.95313, 340.28906, 139.88281, -590.96094, 705.7031, -953.0078, 413.46094, -950.9922, 266.14063, -905.65625, 169.52344, -786.1797)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 3, 2), PackedInt32Array(5, 4, 2), PackedInt32Array(1, 0, 6), PackedInt32Array(7, 5, 2), PackedInt32Array(1, 6, 8), PackedInt32Array(9, 7, 2), PackedInt32Array(10, 11, 12, 13, 14, 15, 16), PackedInt32Array(16, 15, 17, 18), PackedInt32Array(19, 18, 17, 20), PackedInt32Array(21, 19, 20, 22), PackedInt32Array(23, 9, 2), PackedInt32Array(24, 21, 22, 25), PackedInt32Array(1, 8, 26), PackedInt32Array(27, 24, 25, 28), PackedInt32Array(29, 23, 2), PackedInt32Array(30, 27, 28), PackedInt32Array(31, 32, 33, 34, 2), PackedInt32Array(1, 26, 35), PackedInt32Array(36, 1, 35, 37), PackedInt32Array(36, 37, 38), PackedInt32Array(36, 38, 39, 40), PackedInt32Array(36, 40, 41, 42), PackedInt32Array(34, 29, 2), PackedInt32Array(41, 43, 44, 45, 42), PackedInt32Array(46, 47, 48, 49), PackedInt32Array(50, 31, 2), PackedInt32Array(50, 2, 49, 48), PackedInt32Array(51, 46, 49, 52), PackedInt32Array(53, 52, 49), PackedInt32Array(54, 53, 49), PackedInt32Array(55, 54, 49), PackedInt32Array(28, 55, 49, 36, 56), PackedInt32Array(36, 42, 57), PackedInt32Array(36, 57, 58), PackedInt32Array(36, 58, 59), PackedInt32Array(36, 59, 60), PackedInt32Array(36, 60, 56), PackedInt32Array(28, 56, 30)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(57, -1161, 3038, -1166, 3013, 662, 20, 645)])
+source_geometry_mode = 2
 
 [node name="Game" type="Node2D" unique_id=942915354]
 
 [node name="CurrentLevel" type="Node2D" parent="." unique_id=1379041960]
 
-[node name="Main_pilot_level" parent="CurrentLevel" unique_id=796081022 instance=ExtResource("1_lnu2h")]
-
-[node name="FinishLine" type="Area2D" parent="CurrentLevel" unique_id=547764320]
-position = Vector2(680, 442)
-script = ExtResource("2_lbhrr")
-
-[node name="TODOTHIS" type="CollisionShape2D" parent="CurrentLevel/FinishLine" unique_id=851418761]
-shape = SubResource("RectangleShape2D_yqjtg")
-one_way_collision = true
+[node name="WoodCar" parent="CurrentLevel" unique_id=832347914 instance=ExtResource("2_lnu2h")]
+position = Vector2(605, 482)
+rotation = -1.1641346
 
 [node name="Player" parent="." unique_id=1048983295 instance=ExtResource("1_uwrxv")]
 z_index = 1
 position = Vector2(421.00012, 297)
 rotation = 3.3946655
 
-[connection signal="body_entered" from="CurrentLevel/FinishLine" to="CurrentLevel/FinishLine" method="_on_body_entered"]
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1761724658]
+navigation_polygon = SubResource("NavigationPolygon_tvx2h")
+
+[node name="MainPilotLevel" parent="NavigationRegion2D" unique_id=796081022 instance=ExtResource("1_lnu2h")]
