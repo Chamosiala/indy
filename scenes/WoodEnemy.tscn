@@ -6,8 +6,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y5oxw"]
 size = Vector2(40, 78)
 
-[node name="WoodCar" type="CharacterBody2D" unique_id=832347914]
+[node name="WoodCar" type="CharacterBody2D" unique_id=832347914 node_paths=PackedStringArray("NavAgent")]
 script = ExtResource("1_y5oxw")
+NavAgent = NodePath("NavigationAgent2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=837080964]
 scale = Vector2(0.6, 0.6)
